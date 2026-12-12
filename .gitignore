@@ -1,0 +1,21 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.env.*
+.idea/
+.vscode/
+data/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.zip
+*.tar.gz
+# Local-only material containing dataset imagery
+results/**/frame_alignment.png
+results/week4/cases.html
+results/week4/*.pdf
+results/week4/figures/09_*
+results/week4/figures/10_*

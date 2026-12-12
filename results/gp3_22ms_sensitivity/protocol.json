@@ -1,0 +1,23 @@
+{
+  "experiment": "GP3",
+  "arrival_interval_ms": 22,
+  "original_sessions": [
+    "T4-A",
+    "T4-B",
+    "T4-C"
+  ],
+  "new_sessions": [
+    "T4-D",
+    "T4-E",
+    "T4-F"
+  ],
+  "raw_input": "results/gp3_session_retest/T4-*/per_query.csv",
+  "design": "A-C interleaved multiple intervals. D-F only replayed 22 ms. Each session used all six policy permutations, 200 queries per policy and round.",
+  "threshold": 0.0018219947814941406,
+  "fallback": "margin < threshold",
+  "primary": "All six sessions, no stalls excluded. Compute linear P95 within each stream, subtract comparator from prefetch, average paired differences within session, then weight independent sessions equally.",
+  "intervals": "Pointwise Student t 95% intervals over rounds within each session or across session means for main and sensitivity estimates. Negative favors prefetch.",
+  "sensitivity": "Each omitted label removes one complete session. Shift is estimate minus all-session estimate. The six subsets overlap.",
+  "decision": "All session means negative and upper 95% limit below zero.",
+  "contribution": "Each paired round contributes delta / 36 ms to the primary estimate."
+}

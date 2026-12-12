@@ -1,0 +1,13 @@
+load,candidate,baseline,metric,rounds,lower_latency_rounds,mean_paired_delta_ms,ci95_lower_ms,ci95_upper_ms
+light,dinov2_prefetch,dinov2_original,p95_queue_ms,6,2,1.4466432166666687,-0.17549903122294053,3.068785464556278
+light,dinov2_prefetch,dinov2_original,mean_end_to_end_ms,6,4,-1.0586973049999997,-2.5863787197065236,0.4689841097065244
+light,dinov2_prefetch,dinov2_original,p95_end_to_end_ms,6,4,-0.4388426500000004,-4.210835362278704,3.3331500622787034
+light,dinov2_prefetch,always_salad,p95_queue_ms,6,0,1.7656907083333315,0.4678388290754365,3.0635425875912263
+light,dinov2_prefetch,always_salad,mean_end_to_end_ms,6,5,-0.8994059133333341,-1.497711274621964,-0.301100552044704
+light,dinov2_prefetch,always_salad,p95_end_to_end_ms,6,0,12.498872583333325,9.60846774333665,15.38927742333
+near_saturation,dinov2_prefetch,dinov2_original,p95_queue_ms,6,4,-171.96531946666673,-372.1245141227006,28.193875189367134
+near_saturation,dinov2_prefetch,dinov2_original,mean_end_to_end_ms,6,4,-87.59493556666666,-184.8130786537791,9.62320752044576
+near_saturation,dinov2_prefetch,dinov2_original,p95_end_to_end_ms,6,4,-168.2332050083334,-367.93763248615903,31.471222469492176
+near_saturation,dinov2_prefetch,always_salad,p95_queue_ms,6,2,-14.370778466666733,-117.843081919665,89.10152498633153
+near_saturation,dinov2_prefetch,always_salad,mean_end_to_end_ms,6,3,-18.216139717500003,-67.9650738557429,31.532794420742892
+near_saturation,dinov2_prefetch,always_salad,p95_end_to_end_ms,6,2,-10.555281208333392,-119.10113458950778,97.99057217284098

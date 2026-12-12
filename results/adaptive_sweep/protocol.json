@@ -1,0 +1,188 @@
+{
+  "archive_md5": {
+    "Nordland": "3127c5965bd4d1f3a1ef8ee49285fbb9",
+    "Gardens Point": "1284fe9747dd5cb3e6c3358b37ae361f"
+  },
+  "matching_tolerance_frames": 2,
+  "target_rates": [
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9
+  ],
+  "thresholds": {
+    "0.1": {
+      "max_similarity": 0.7968834638595581,
+      "top1_top2_margin": 0.0006924271583557129,
+      "logistic_regression": 0.04167558056511505
+    },
+    "0.2": {
+      "max_similarity": 0.8193413615226746,
+      "top1_top2_margin": 0.0016063451766967773,
+      "logistic_regression": 0.045578391096187
+    },
+    "0.3": {
+      "max_similarity": 0.830228865146637,
+      "top1_top2_margin": 0.002685725688934326,
+      "logistic_regression": 0.048008880449350505
+    },
+    "0.4": {
+      "max_similarity": 0.837270975112915,
+      "top1_top2_margin": 0.003631770610809326,
+      "logistic_regression": 0.049618784721238776
+    },
+    "0.5": {
+      "max_similarity": 0.8425780534744263,
+      "top1_top2_margin": 0.004931330680847168,
+      "logistic_regression": 0.051575981124595334
+    },
+    "0.6": {
+      "max_similarity": 0.8497015237808228,
+      "top1_top2_margin": 0.006613731384277344,
+      "logistic_regression": 0.05339401970936938
+    },
+    "0.7": {
+      "max_similarity": 0.8569028377532959,
+      "top1_top2_margin": 0.008672237396240234,
+      "logistic_regression": 0.05543235550033475
+    },
+    "0.8": {
+      "max_similarity": 0.8651024103164673,
+      "top1_top2_margin": 0.011548042297363281,
+      "logistic_regression": 0.05803900908754164
+    },
+    "0.9": {
+      "max_similarity": 0.8750483393669128,
+      "top1_top2_margin": 0.016756951808929443,
+      "logistic_regression": 0.06281507348815567
+    }
+  },
+  "threshold_rule": "Fit on pooled Nordland validation requests only; route when score < threshold.",
+  "logistic_regression": {
+    "encoder": "ResNet18",
+    "fit_split": "Nordland train",
+    "C_selected_on": "Nordland validation",
+    "C": 0.01,
+    "model_sha256": "4a789a8e8e7ea2f526056c0249d1209a325aafe1d28a3de4482cad31dc97e919"
+  },
+  "reference_scope": "The designated reference sequence within the same dataset split as the query.",
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "numpy": "2.4.6",
+  "models": {
+    "resnet18": {
+      "checkpoint_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+      "weights_url": "https://download.pytorch.org/models/resnet18-f37072fd.pth",
+      "device": "cuda",
+      "batch_size": 16,
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "pillow": "13.0.0"
+    },
+    "salad": {
+      "checkpoint_sha256": "6b3f1720954293e83da6966c5cfcfc6713200d7fefadcca76fc51aeb80b3cada",
+      "backbone_source_sha256": "04276715cddb29d45d05bff3a6fc132224dc27749b279ac98ad2ce4620e20d48",
+      "aggregation_source_sha256": "9bc30cdaff9b0670d263b250d2549b56d24d23b52a16521786e14de58379f76c",
+      "weights_url": "https://github.com/serizba/salad/releases/download/v1.0.0/dino_salad.ckpt",
+      "device": "cuda",
+      "gpu": "Tesla T4",
+      "batch_size": 16,
+      "precision": "float16 autocast",
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "pillow": "13.0.0"
+    }
+  },
+  "reference_builds": [
+    {
+      "split": "nordland_validation",
+      "reference_sequence": "Summer",
+      "model": "resnet18",
+      "frames": 340,
+      "elapsed_ms": 5389.643987
+    },
+    {
+      "split": "nordland_validation",
+      "reference_sequence": "Winter",
+      "model": "resnet18",
+      "frames": 340,
+      "elapsed_ms": 3738.760826
+    },
+    {
+      "split": "nordland_test",
+      "reference_sequence": "Summer",
+      "model": "resnet18",
+      "frames": 340,
+      "elapsed_ms": 3730.31845
+    },
+    {
+      "split": "nordland_test",
+      "reference_sequence": "Summer",
+      "model": "salad",
+      "frames": 340,
+      "elapsed_ms": 7956.389957
+    },
+    {
+      "split": "nordland_test",
+      "reference_sequence": "Winter",
+      "model": "resnet18",
+      "frames": 340,
+      "elapsed_ms": 3507.198099
+    },
+    {
+      "split": "nordland_test",
+      "reference_sequence": "Winter",
+      "model": "salad",
+      "frames": 340,
+      "elapsed_ms": 6948.795147
+    },
+    {
+      "split": "gardens_point_external",
+      "reference_sequence": "Day Right",
+      "model": "resnet18",
+      "frames": 200,
+      "elapsed_ms": 1878.08977
+    },
+    {
+      "split": "gardens_point_external",
+      "reference_sequence": "Day Right",
+      "model": "salad",
+      "frames": 200,
+      "elapsed_ms": 3379.654864
+    },
+    {
+      "split": "gardens_point_external",
+      "reference_sequence": "Day Left",
+      "model": "resnet18",
+      "frames": 200,
+      "elapsed_ms": 1899.121498
+    },
+    {
+      "split": "gardens_point_external",
+      "reference_sequence": "Day Left",
+      "model": "salad",
+      "frames": 200,
+      "elapsed_ms": 3416.177672
+    }
+  ],
+  "random_controls": {
+    "seed": 42,
+    "sampling": "One uniform permutation per case and gate; use its prefix to match the exact call count."
+  },
+  "query_batch_size": 1,
+  "cpu_threads": 2,
+  "warmup_queries_per_case": 8,
+  "measurement_order": "Randomized query order within each case and randomized path order within each query.",
+  "measurement_seed": 42,
+  "sample_reuse": "A query and gate are timed once per distinct branch selected by a frozen threshold. Each measurement uses a representative frozen threshold that selects that branch. All targets selecting the same branch reuse its measured latency and retrieval result. Both random-routing branches are measured separately from the gates.",
+  "latency_includes": "One real online request, including image decode, preprocessing, device transfer, forward passes, cosine retrieval, routing and CUDA synchronization.",
+  "latency_excludes": "Offline galleries, model load, ZIP reads, warmup, screening and metric aggregation.",
+  "pooled_aggregation": "Micro-averaged accuracy, calls and latency from all query samples in each dataset."
+}

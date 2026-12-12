@@ -1,0 +1,37 @@
+{
+  "experiment": "NL1",
+  "reference_sequence": "Summer",
+  "query_sequence": "Winter",
+  "dataset_doi": "10.5281/zenodo.4016653",
+  "archive_md5": "3127c5965bd4d1f3a1ef8ee49285fbb9",
+  "reference_count": 1750,
+  "query_count": 1750,
+  "frame_number_range": [
+    251,
+    2000
+  ],
+  "matching_tolerance_frames": 2,
+  "method": "Grayscale Pixel + exact cosine nearest neighbor",
+  "resize_width_height": [
+    64,
+    48
+  ],
+  "resize_interpolation": "bilinear",
+  "descriptor_dimension": 3072,
+  "recall": {
+    "Recall@1": 0.05885714285714286,
+    "Recall@5": 0.12628571428571428,
+    "Recall@10": 0.164
+  },
+  "hit_counts": {
+    "Recall@1": 103,
+    "Recall@5": 221,
+    "Recall@10": 287
+  },
+  "scope": "full",
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.4.3",
+    "pillow": "12.1.1"
+  }
+}

@@ -1,0 +1,7 @@
+load,candidate,baseline,metric,rounds,lower_latency_rounds,mean_paired_delta_ms,ci95_lower_ms,ci95_upper_ms
+22_ms,dinov2_prefetch,dinov2_original,p95_queue_ms,6,3,4.112380074999997,-56.34432075481908,64.56908090481907
+22_ms,dinov2_prefetch,dinov2_original,mean_end_to_end_ms,6,4,-0.292411343333334,-13.72046276492424,13.135640078257572
+22_ms,dinov2_prefetch,dinov2_original,p95_end_to_end_ms,6,3,4.110221341666666,-56.347211315121505,64.56765399845483
+22_ms,dinov2_prefetch,always_salad,p95_queue_ms,6,2,13.457078899999976,-21.118052879009582,48.03221067900954
+22_ms,dinov2_prefetch,always_salad,mean_end_to_end_ms,6,3,0.03309521999999839,-7.000855715359847,7.067046155359844
+22_ms,dinov2_prefetch,always_salad,p95_end_to_end_ms,6,2,14.097922274999982,-20.731245124248026,48.92708967424799

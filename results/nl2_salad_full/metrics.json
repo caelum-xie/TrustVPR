@@ -1,0 +1,178 @@
+{
+  "experiment": "NL2",
+  "reference_sequence": "Winter",
+  "query_sequence": "Summer",
+  "dataset_doi": "10.5281/zenodo.4016653",
+  "archive_md5": "3127c5965bd4d1f3a1ef8ee49285fbb9",
+  "reference_count": 1750,
+  "query_count": 1750,
+  "frame_number_range": [
+    251,
+    2000
+  ],
+  "matching_tolerance_frames": 2,
+  "method": "GSV-Cities pretrained SALAD v1.0.0 with DINOv2 ViT-B/14 + exact cosine nearest neighbor",
+  "salad": {
+    "architecture": "DINOv2 ViT-B/14 + SALAD",
+    "weights": "serizba/salad dino_salad.ckpt",
+    "release": "v1.0.0",
+    "salad_revision": "418b0d82635ae5780e888cc031592e43e607d663",
+    "backbone_revision": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+    "training_dataset": "GSV-Cities",
+    "dimension": 8448,
+    "aggregation": {
+      "num_channels": 768,
+      "num_clusters": 64,
+      "cluster_dim": 128,
+      "token_dim": 256,
+      "sinkhorn_iterations": 3
+    },
+    "preprocess": {
+      "color": "RGB",
+      "resize_width_height": [
+        322,
+        322
+      ],
+      "interpolation": "bilinear",
+      "scale_pixel_values_to": [
+        0,
+        1
+      ],
+      "normalize_mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "normalize_std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    }
+  },
+  "feature_sources": {
+    "query": {
+      "archive_md5": "3127c5965bd4d1f3a1ef8ee49285fbb9",
+      "sequence": "Summer",
+      "configuration": {
+        "architecture": "DINOv2 ViT-B/14 + SALAD",
+        "weights": "serizba/salad dino_salad.ckpt",
+        "release": "v1.0.0",
+        "salad_revision": "418b0d82635ae5780e888cc031592e43e607d663",
+        "backbone_revision": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+        "training_dataset": "GSV-Cities",
+        "dimension": 8448,
+        "aggregation": {
+          "num_channels": 768,
+          "num_clusters": 64,
+          "cluster_dim": 128,
+          "token_dim": 256,
+          "sinkhorn_iterations": 3
+        },
+        "preprocess": {
+          "color": "RGB",
+          "resize_width_height": [
+            322,
+            322
+          ],
+          "interpolation": "bilinear",
+          "scale_pixel_values_to": [
+            0,
+            1
+          ],
+          "normalize_mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "normalize_std": [
+            0.229,
+            0.224,
+            0.225
+          ]
+        }
+      },
+      "checkpoint_sha256": "6b3f1720954293e83da6966c5cfcfc6713200d7fefadcca76fc51aeb80b3cada",
+      "backbone_source_sha256": "04276715cddb29d45d05bff3a6fc132224dc27749b279ac98ad2ce4620e20d48",
+      "aggregation_source_sha256": "9bc30cdaff9b0670d263b250d2549b56d24d23b52a16521786e14de58379f76c",
+      "weights_url": "https://github.com/serizba/salad/releases/download/v1.0.0/dino_salad.ckpt",
+      "device": "cuda",
+      "gpu": "Tesla T4",
+      "batch_size": 24,
+      "precision": "float16 autocast",
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "pillow": "13.0.0"
+    },
+    "reference": {
+      "archive_md5": "3127c5965bd4d1f3a1ef8ee49285fbb9",
+      "sequence": "Winter",
+      "configuration": {
+        "architecture": "DINOv2 ViT-B/14 + SALAD",
+        "weights": "serizba/salad dino_salad.ckpt",
+        "release": "v1.0.0",
+        "salad_revision": "418b0d82635ae5780e888cc031592e43e607d663",
+        "backbone_revision": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+        "training_dataset": "GSV-Cities",
+        "dimension": 8448,
+        "aggregation": {
+          "num_channels": 768,
+          "num_clusters": 64,
+          "cluster_dim": 128,
+          "token_dim": 256,
+          "sinkhorn_iterations": 3
+        },
+        "preprocess": {
+          "color": "RGB",
+          "resize_width_height": [
+            322,
+            322
+          ],
+          "interpolation": "bilinear",
+          "scale_pixel_values_to": [
+            0,
+            1
+          ],
+          "normalize_mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "normalize_std": [
+            0.229,
+            0.224,
+            0.225
+          ]
+        }
+      },
+      "checkpoint_sha256": "6b3f1720954293e83da6966c5cfcfc6713200d7fefadcca76fc51aeb80b3cada",
+      "backbone_source_sha256": "04276715cddb29d45d05bff3a6fc132224dc27749b279ac98ad2ce4620e20d48",
+      "aggregation_source_sha256": "9bc30cdaff9b0670d263b250d2549b56d24d23b52a16521786e14de58379f76c",
+      "weights_url": "https://github.com/serizba/salad/releases/download/v1.0.0/dino_salad.ckpt",
+      "device": "cuda",
+      "gpu": "Tesla T4",
+      "batch_size": 24,
+      "precision": "float16 autocast",
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "pillow": "13.0.0"
+    }
+  },
+  "descriptor_dimension": 8448,
+  "recall": {
+    "Recall@1": 0.6068571428571429,
+    "Recall@5": 0.636,
+    "Recall@10": 0.6514285714285715
+  },
+  "hit_counts": {
+    "Recall@1": 1062,
+    "Recall@5": 1113,
+    "Recall@10": 1140
+  },
+  "scope": "full",
+  "environment": {
+    "python": "3.14.3",
+    "numpy": "2.4.3",
+    "pillow": "12.1.1"
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "experiment": "GP2",
+  "reference_sequence": "Day Right",
+  "query_sequence": "Night Right",
+  "dataset_doi": "10.5281/zenodo.4590133",
+  "archive_md5": "1284fe9747dd5cb3e6c3358b37ae361f",
+  "reference_count": 200,
+  "query_count": 200,
+  "frame_number_range": [
+    0,
+    199
+  ],
+  "matching_tolerance_frames": 2,
+  "method": "ImageNet-1K pretrained ResNet18 avgpool + exact cosine nearest neighbor",
+  "resnet18": {
+    "architecture": "ResNet18",
+    "weights": "IMAGENET1K_V1",
+    "feature_layer": "avgpool before the classifier",
+    "dimension": 512,
+    "preprocess": {
+      "color": "RGB",
+      "resize_shorter_side": 256,
+      "interpolation": "bilinear",
+      "center_crop_width_height": [
+        224,
+        224
+      ],
+      "scale_pixel_values_to": [
+        0,
+        1
+      ],
+      "normalize_mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "normalize_std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    }
+  },
+  "feature_sources": {
+    "query": {
+      "archive_md5": "1284fe9747dd5cb3e6c3358b37ae361f",
+      "sequence": "Night Right",
+      "configuration": {
+        "architecture": "ResNet18",
+        "weights": "IMAGENET1K_V1",
+        "feature_layer": "avgpool before the classifier",
+        "dimension": 512,
+        "preprocess": {
+          "color": "RGB",
+          "resize_shorter_side": 256,
+          "interpolation": "bilinear",
+          "center_crop_width_height": [
+            224,
+            224
+          ],
+          "scale_pixel_values_to": [
+            0,
+            1
+          ],
+          "normalize_mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "normalize_std": [
+            0.229,
+            0.224,
+            0.225
+          ]
+        }
+      },
+      "checkpoint_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+      "weights_url": "https://download.pytorch.org/models/resnet18-f37072fd.pth",
+      "device": "cpu",
+      "batch_size": 32,
+      "torch": "2.15.0+cpu",
+      "torchvision": "0.29.2+cpu",
+      "pillow": "12.1.1"
+    },
+    "reference": {
+      "archive_md5": "1284fe9747dd5cb3e6c3358b37ae361f",
+      "sequence": "Day Right",
+      "configuration": {
+        "architecture": "ResNet18",
+        "weights": "IMAGENET1K_V1",
+        "feature_layer": "avgpool before the classifier",
+        "dimension": 512,
+        "preprocess": {
+          "color": "RGB",
+          "resize_shorter_side": 256,
+          "interpolation": "bilinear",
+          "center_crop_width_height": [
+            224,
+            224
+          ],
+          "scale_pixel_values_to": [
+            0,
+            1
+          ],
+          "normalize_mean": [
+            0.485,
+            0.456,
+            0.406
+          ],
+          "normalize_std": [
+            0.229,
+            0.224,
+            0.225
+          ]
+        }
+      },
+      "checkpoint_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+      "weights_url": "https://download.pytorch.org/models/resnet18-f37072fd.pth",
+      "device": "cpu",
+      "batch_size": 32,
+      "torch": "2.15.0+cpu",
+      "torchvision": "0.29.2+cpu",
+      "pillow": "12.1.1"
+    }
+  },
+  "descriptor_dimension": 512,
+  "recall": {
+    "Recall@1": 0.5,
+    "Recall@5": 0.78,
+    "Recall@10": 0.85
+  },
+  "hit_counts": {
+    "Recall@1": 100,
+    "Recall@5": 156,
+    "Recall@10": 170
+  },
+  "environment": {
+    "python": "3.14.3",
+    "numpy": "2.4.3",
+    "pillow": "12.1.1"
+  }
+}

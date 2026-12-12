@@ -1,0 +1,270 @@
+{
+  "encoder": "dinov2",
+  "feature_sources": {
+    "nordland": {
+      "Summer": {
+        "archive_md5": "3127c5965bd4d1f3a1ef8ee49285fbb9",
+        "sequence": "Summer",
+        "configuration": {
+          "architecture": "DINOv2 ViT-S/14",
+          "weights": "facebook/dinov2-small",
+          "revision": "150c8e7bb7cef2d30ec31b13a517af14840ee3f7",
+          "feature_layer": "final layer-normalized CLS token",
+          "dimension": 384,
+          "attention_implementation": "sdpa",
+          "preprocess": {
+            "color": "RGB",
+            "resize_shorter_side": 256,
+            "interpolation": "bicubic",
+            "center_crop_width_height": [
+              224,
+              224
+            ],
+            "scale_pixel_values_to": [
+              0,
+              1
+            ],
+            "normalize_mean": [
+              0.485,
+              0.456,
+              0.406
+            ],
+            "normalize_std": [
+              0.229,
+              0.224,
+              0.225
+            ]
+          }
+        },
+        "checkpoint_sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1",
+        "config_sha256": "1809f83e3bdb1609a501a610ad4a742f4fd8ae44d72ca4aa0df52d1f2ac8628d",
+        "weights_url": "https://huggingface.co/facebook/dinov2-small/resolve/150c8e7bb7cef2d30ec31b13a517af14840ee3f7/model.safetensors",
+        "device": "cpu",
+        "batch_size": 32,
+        "torch": "2.15.0+cpu",
+        "torchvision": "0.29.2+cpu",
+        "transformers": "5.27.0",
+        "pillow": "12.1.1"
+      },
+      "Winter": {
+        "archive_md5": "3127c5965bd4d1f3a1ef8ee49285fbb9",
+        "sequence": "Winter",
+        "configuration": {
+          "architecture": "DINOv2 ViT-S/14",
+          "weights": "facebook/dinov2-small",
+          "revision": "150c8e7bb7cef2d30ec31b13a517af14840ee3f7",
+          "feature_layer": "final layer-normalized CLS token",
+          "dimension": 384,
+          "attention_implementation": "sdpa",
+          "preprocess": {
+            "color": "RGB",
+            "resize_shorter_side": 256,
+            "interpolation": "bicubic",
+            "center_crop_width_height": [
+              224,
+              224
+            ],
+            "scale_pixel_values_to": [
+              0,
+              1
+            ],
+            "normalize_mean": [
+              0.485,
+              0.456,
+              0.406
+            ],
+            "normalize_std": [
+              0.229,
+              0.224,
+              0.225
+            ]
+          }
+        },
+        "checkpoint_sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1",
+        "config_sha256": "1809f83e3bdb1609a501a610ad4a742f4fd8ae44d72ca4aa0df52d1f2ac8628d",
+        "weights_url": "https://huggingface.co/facebook/dinov2-small/resolve/150c8e7bb7cef2d30ec31b13a517af14840ee3f7/model.safetensors",
+        "device": "cpu",
+        "batch_size": 32,
+        "torch": "2.15.0+cpu",
+        "torchvision": "0.29.2+cpu",
+        "transformers": "5.27.0",
+        "pillow": "12.1.1"
+      }
+    },
+    "gardens_point": {
+      "Day Right": {
+        "archive_md5": "1284fe9747dd5cb3e6c3358b37ae361f",
+        "sequence": "Day Right",
+        "configuration": {
+          "architecture": "DINOv2 ViT-S/14",
+          "weights": "facebook/dinov2-small",
+          "revision": "150c8e7bb7cef2d30ec31b13a517af14840ee3f7",
+          "feature_layer": "final layer-normalized CLS token",
+          "dimension": 384,
+          "attention_implementation": "sdpa",
+          "preprocess": {
+            "color": "RGB",
+            "resize_shorter_side": 256,
+            "interpolation": "bicubic",
+            "center_crop_width_height": [
+              224,
+              224
+            ],
+            "scale_pixel_values_to": [
+              0,
+              1
+            ],
+            "normalize_mean": [
+              0.485,
+              0.456,
+              0.406
+            ],
+            "normalize_std": [
+              0.229,
+              0.224,
+              0.225
+            ]
+          }
+        },
+        "checkpoint_sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1",
+        "config_sha256": "1809f83e3bdb1609a501a610ad4a742f4fd8ae44d72ca4aa0df52d1f2ac8628d",
+        "weights_url": "https://huggingface.co/facebook/dinov2-small/resolve/150c8e7bb7cef2d30ec31b13a517af14840ee3f7/model.safetensors",
+        "device": "cpu",
+        "batch_size": 32,
+        "torch": "2.15.0+cpu",
+        "torchvision": "0.29.2+cpu",
+        "transformers": "5.27.0",
+        "pillow": "12.1.1"
+      },
+      "Day Left": {
+        "archive_md5": "1284fe9747dd5cb3e6c3358b37ae361f",
+        "sequence": "Day Left",
+        "configuration": {
+          "architecture": "DINOv2 ViT-S/14",
+          "weights": "facebook/dinov2-small",
+          "revision": "150c8e7bb7cef2d30ec31b13a517af14840ee3f7",
+          "feature_layer": "final layer-normalized CLS token",
+          "dimension": 384,
+          "attention_implementation": "sdpa",
+          "preprocess": {
+            "color": "RGB",
+            "resize_shorter_side": 256,
+            "interpolation": "bicubic",
+            "center_crop_width_height": [
+              224,
+              224
+            ],
+            "scale_pixel_values_to": [
+              0,
+              1
+            ],
+            "normalize_mean": [
+              0.485,
+              0.456,
+              0.406
+            ],
+            "normalize_std": [
+              0.229,
+              0.224,
+              0.225
+            ]
+          }
+        },
+        "checkpoint_sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1",
+        "config_sha256": "1809f83e3bdb1609a501a610ad4a742f4fd8ae44d72ca4aa0df52d1f2ac8628d",
+        "weights_url": "https://huggingface.co/facebook/dinov2-small/resolve/150c8e7bb7cef2d30ec31b13a517af14840ee3f7/model.safetensors",
+        "device": "cpu",
+        "batch_size": 32,
+        "torch": "2.15.0+cpu",
+        "torchvision": "0.29.2+cpu",
+        "transformers": "5.27.0",
+        "pillow": "12.1.1"
+      },
+      "Night Right": {
+        "archive_md5": "1284fe9747dd5cb3e6c3358b37ae361f",
+        "sequence": "Night Right",
+        "configuration": {
+          "architecture": "DINOv2 ViT-S/14",
+          "weights": "facebook/dinov2-small",
+          "revision": "150c8e7bb7cef2d30ec31b13a517af14840ee3f7",
+          "feature_layer": "final layer-normalized CLS token",
+          "dimension": 384,
+          "attention_implementation": "sdpa",
+          "preprocess": {
+            "color": "RGB",
+            "resize_shorter_side": 256,
+            "interpolation": "bicubic",
+            "center_crop_width_height": [
+              224,
+              224
+            ],
+            "scale_pixel_values_to": [
+              0,
+              1
+            ],
+            "normalize_mean": [
+              0.485,
+              0.456,
+              0.406
+            ],
+            "normalize_std": [
+              0.229,
+              0.224,
+              0.225
+            ]
+          }
+        },
+        "checkpoint_sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1",
+        "config_sha256": "1809f83e3bdb1609a501a610ad4a742f4fd8ae44d72ca4aa0df52d1f2ac8628d",
+        "weights_url": "https://huggingface.co/facebook/dinov2-small/resolve/150c8e7bb7cef2d30ec31b13a517af14840ee3f7/model.safetensors",
+        "device": "cpu",
+        "batch_size": 32,
+        "torch": "2.15.0+cpu",
+        "torchvision": "0.29.2+cpu",
+        "transformers": "5.27.0",
+        "pillow": "12.1.1"
+      }
+    }
+  },
+  "matching_tolerance_frames": 2,
+  "features": [
+    "max_similarity",
+    "top1_top2_margin",
+    "nonneighbor_margin",
+    "top10_similarity_mean",
+    "top10_similarity_std",
+    "top10_entropy",
+    "top10_neighbor_fraction"
+  ],
+  "top_k": 10,
+  "entropy_temperature": 0.05,
+  "train_validation_test_frame_ids": {
+    "test": [
+      251,
+      590
+    ],
+    "validation": [
+      616,
+      955
+    ],
+    "train": [
+      981,
+      2000
+    ]
+  },
+  "training_queries": 2040,
+  "training_correct": 187,
+  "validation_queries": 680,
+  "validation_correct": 252,
+  "selected_C": 0.01,
+  "validation_selection": "Mean AUROC over defined Nordland validation directions; ties choose smaller C.",
+  "auroc_positive_class": "Correct Top-1 retrieval",
+  "risk": "Fraction of accepted predictions with incorrect Top-1 retrieval",
+  "coverage": "Fraction of all queries accepted, keeping tied scores together at each threshold",
+  "aurc": "Empirical right-step integral over the risk-coverage curve, including the first coverage increment",
+  "environment": {
+    "numpy": "2.4.3",
+    "scikit-learn": "1.9.0",
+    "matplotlib": "3.10.8"
+  }
+}

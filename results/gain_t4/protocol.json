@@ -1,0 +1,107 @@
+{
+  "gpu": "Tesla T4",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "seed": 42,
+  "models": {
+    "dinov2": {
+      "checkpoint_sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1",
+      "config_sha256": "1809f83e3bdb1609a501a610ad4a742f4fd8ae44d72ca4aa0df52d1f2ac8628d",
+      "weights_url": "https://huggingface.co/facebook/dinov2-small/resolve/150c8e7bb7cef2d30ec31b13a517af14840ee3f7/model.safetensors",
+      "device": "cuda",
+      "batch_size": 16,
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "transformers": "5.27.0",
+      "pillow": "13.0.0"
+    },
+    "salad": {
+      "checkpoint_sha256": "6b3f1720954293e83da6966c5cfcfc6713200d7fefadcca76fc51aeb80b3cada",
+      "backbone_source_sha256": "04276715cddb29d45d05bff3a6fc132224dc27749b279ac98ad2ce4620e20d48",
+      "aggregation_source_sha256": "9bc30cdaff9b0670d263b250d2549b56d24d23b52a16521786e14de58379f76c",
+      "weights_url": "https://github.com/serizba/salad/releases/download/v1.0.0/dino_salad.ckpt",
+      "device": "cuda",
+      "gpu": "Tesla T4",
+      "batch_size": 16,
+      "precision": "float16 autocast",
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "pillow": "13.0.0"
+    }
+  },
+  "reference_builds": [
+    {
+      "split": "nordland_test",
+      "reference_sequence": "Summer",
+      "model": "dinov2",
+      "frames": 340,
+      "elapsed_ms": 8405.900198
+    },
+    {
+      "split": "nordland_test",
+      "reference_sequence": "Summer",
+      "model": "salad",
+      "frames": 340,
+      "elapsed_ms": 6534.031939
+    },
+    {
+      "split": "nordland_test",
+      "reference_sequence": "Winter",
+      "model": "dinov2",
+      "frames": 340,
+      "elapsed_ms": 4634.329426
+    },
+    {
+      "split": "nordland_test",
+      "reference_sequence": "Winter",
+      "model": "salad",
+      "frames": 340,
+      "elapsed_ms": 7717.192888
+    },
+    {
+      "split": "gardens_point_external",
+      "reference_sequence": "Day Right",
+      "model": "dinov2",
+      "frames": 200,
+      "elapsed_ms": 2952.262013
+    },
+    {
+      "split": "gardens_point_external",
+      "reference_sequence": "Day Right",
+      "model": "salad",
+      "frames": 200,
+      "elapsed_ms": 4931.617027
+    },
+    {
+      "split": "gardens_point_external",
+      "reference_sequence": "Day Left",
+      "model": "dinov2",
+      "frames": 200,
+      "elapsed_ms": 3013.415277
+    },
+    {
+      "split": "gardens_point_external",
+      "reference_sequence": "Day Left",
+      "model": "salad",
+      "frames": 200,
+      "elapsed_ms": 3487.847904
+    }
+  ],
+  "tolerance": 2,
+  "thresholds": {
+    "10": 0.0008689761161804199,
+    "20": 0.0018219947814941406,
+    "30": 0.002949655055999756,
+    "40": 0.004297852516174316,
+    "50": 0.005984306335449219,
+    "60": 0.008189797401428223,
+    "70": 0.011128544807434082,
+    "80": 0.014758706092834473,
+    "90": 0.021513402462005615
+  },
+  "model_sha256": "a942576fab111261d7940a224d6d024e44bd0fae677f0a09a1ae05aa955f1915",
+  "threshold_sha256": "a34d4697ef466f61742995537efee918b59e62ad24aabb74ab8b0b003317d344",
+  "order": "Chronological per sequence. Randomize all 19 configurations per frame, reset per stream.",
+  "gate": "Six paired repeats per frame at 50%, alternating order. From synchronized DINOv2 GPU scores through feature extraction, host readback, prediction and quota update. Separate pass.",
+  "timing": "Batch one, decode through synchronized prediction. Excludes ZIP, bank build, initial load and 8 warmup frames per policy. No queue. First stage includes score extraction. Quota update is in routing_and_sync_ms. Do not add gate timings to request timings."
+}

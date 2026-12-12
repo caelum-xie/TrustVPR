@@ -1,0 +1,7 @@
+candidate,baseline,metric,rounds,lower_latency_rounds,mean_paired_delta_ms,ci95_lower_ms,ci95_upper_ms
+dinov2_prefetch,dinov2_original,mean_end_to_end_ms,12,12,-3.5800743270833344,-4.261187546923666,-2.898961107243003
+dinov2_prefetch,dinov2_original,p95_end_to_end_ms,12,10,-2.173384129166685,-4.558751526172859,0.21198326783948973
+dinov2_prefetch,dinov2_original,p95_service_ms,12,11,-1.5390725666666707,-2.410678723968733,-0.6674664093646085
+dinov2_prefetch,always_salad,mean_end_to_end_ms,12,12,-6.797034851666666,-7.5420773274716195,-6.051992375861713
+dinov2_prefetch,always_salad,p95_end_to_end_ms,12,4,2.282496979166654,-0.9834924724751342,5.548486430808442
+dinov2_prefetch,always_salad,p95_service_ms,12,0,4.096579408333326,2.914933564081685,5.278225252584966

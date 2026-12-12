@@ -1,0 +1,16 @@
+experiment,split,method,query_count,correct_count,auroc,aurc
+NL1,nordland_test,max_similarity,340,70,0.6259788359788361,0.7105945285852857
+NL1,nordland_test,top1_top2_margin,340,70,0.6111111111111112,0.7092665778233418
+NL1,nordland_test,logistic_regression,340,70,0.6656084656084654,0.6779182525054153
+NL2,nordland_test,max_similarity,340,51,0.6278580636406812,0.7486055897879105
+NL2,nordland_test,top1_top2_margin,340,51,0.6538435443381504,0.7557718398152969
+NL2,nordland_test,logistic_regression,340,51,0.6925843001560485,0.7267180012125272
+GP1,gardens_point_external,max_similarity,200,158,0.6166365280289331,0.16617337296824713
+GP1,gardens_point_external,top1_top2_margin,200,158,0.5901145268233876,0.15272390826695587
+GP1,gardens_point_external,logistic_regression,200,158,0.7808921036769139,0.08566823541441766
+GP2,gardens_point_external,max_similarity,200,100,0.7289500000000001,0.30509986166164316
+GP2,gardens_point_external,top1_top2_margin,200,100,0.65005,0.39339043484056724
+GP2,gardens_point_external,logistic_regression,200,100,0.77595,0.27219988822246133
+GP3,gardens_point_external,max_similarity,200,64,0.6244829963235294,0.6157260687472988
+GP3,gardens_point_external,top1_top2_margin,200,64,0.5314223345588236,0.664149057071737
+GP3,gardens_point_external,logistic_regression,200,64,0.6641773897058822,0.5635252270312777

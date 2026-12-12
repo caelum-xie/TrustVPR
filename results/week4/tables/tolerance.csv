@@ -1,0 +1,13 @@
+﻿dataset,tolerance,queries,hits,recall
+Nordland test,0,680,497,0.7308823529411764
+Nordland test,1,680,625,0.9191176470588235
+Nordland test,2,680,641,0.9426470588235294
+Nordland test,3,680,648,0.9529411764705882
+Nordland test,4,680,651,0.9573529411764706
+Nordland test,5,680,652,0.9588235294117647
+Gardens Point external,0,600,178,0.2966666666666667
+Gardens Point external,1,600,406,0.6766666666666666
+Gardens Point external,2,600,508,0.8466666666666667
+Gardens Point external,3,600,554,0.9233333333333333
+Gardens Point external,4,600,570,0.95
+Gardens Point external,5,600,576,0.96

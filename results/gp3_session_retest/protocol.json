@@ -1,0 +1,23 @@
+{
+  "sessions": [
+    "T4-A",
+    "T4-B",
+    "T4-C"
+  ],
+  "arrival_intervals_ms": {
+    "22_ms": 22,
+    "20_ms": 20,
+    "18_ms": 18
+  },
+  "order_offsets": {
+    "T4-A": 0,
+    "T4-B": 2,
+    "T4-C": 4
+  },
+  "rounds_per_interval_and_session": 6,
+  "queries_per_round": 200,
+  "threshold_source_sha256": "a34d4697ef466f61742995537efee918b59e62ad24aabb74ab8b0b003317d344",
+  "within_session": "Pooled P95 combines all queries within a session and interval. Paired effects compare each round's quantile for the prefetch policy against the baseline on the same frames.",
+  "across_sessions": "Compute one mean paired effect for each independent session. Weight sessions equally and use a pointwise 95% Student t interval over those session effects.",
+  "replication_rule": "All session mean effects must be below zero and the cross-session interval upper bound must be below zero. All measured rounds are retained."
+}

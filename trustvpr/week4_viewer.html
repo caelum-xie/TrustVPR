@@ -1,0 +1,75 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TrustVPR · 逐帧复盘</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f6;color:#173349;font:15px/1.6 "Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1370px;margin:auto;padding:20px 3vw}header,.row,.tools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid #cddde1;padding-bottom:10px}h1{font-size:23px;margin:0}h2{margin:0;font-size:19px}small,.hint{font-size:13px;color:#526a7a}
+strong,.good{color:#006f63}.bad{color:#ae481c}.tools{justify-content:flex-start;margin:16px 0}button,select,input{padding:8px 11px;border-radius:6px;border:1px solid #bbced4;background:white;color:inherit;font:inherit;cursor:pointer}
+input{width:92px}button:hover,button.on{background:#006f63;color:white}button:disabled{opacity:.55}section{background:white;padding:17px;border-radius:10px;border:1px solid #dbe6e9}
+.photos,.panels{display:grid;gap:12px;margin:13px 0;grid-template-columns:repeat(4,minmax(0,1fr))}figure{margin:0;min-width:0}figcaption{display:flex;gap:6px;justify-content:space-between;flex-wrap:wrap;font-size:14px;margin-bottom:5px}img{width:100%;aspect-ratio:1.65;object-fit:contain;background:#132737;display:block;border-radius:5px;cursor:zoom-in}
+.panels{grid-template-columns:1fr 1.17fr}.bar{display:grid;grid-template-columns:105px 1fr 68px;align-items:center;gap:9px;margin:4px 0;font-size:13px}.bar b{text-align:right}.track{background:linear-gradient(90deg,#f5f8fa 49.7%,#92a8b2 49.7%,#92a8b2 50.3%,#f5f8fa 50.3%);height:12px}.track i{display:block;height:100%}
+#numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0}#numbers b{font-size:21px;display:block}
+#note{background:#eff7f5;border-left:3px solid #008675;padding:10px 12px}#example{max-width:100%}.links{display:flex;justify-content:flex-end;gap:7px;align-items:center}
+dialog{max-width:94vw;border:0;padding:12px;border-radius:10px}dialog img{width:min(820px,86vw);aspect-ratio:auto;cursor:zoom-out}dialog::backdrop{background:#071520c0}footer{padding-bottom:20px}
+@media(max-width:850px){.panels{grid-template-columns:1fr}.photos{grid-template-columns:repeat(2,minmax(0,1fr))}section{padding:12px}.tools{gap:5px}button,select{font-size:14px}}
+</style>
+<main><header><h1><strong>TrustVPR</strong>　逐帧复盘</h1><span class="hint">共享骨干　/　净收益门控　/　在线配额　 ·　1,280 条查询</span></header>
+<div class="tools"><select id="example" aria-label="精选案例"></select><select id="scene" aria-label="场景"><option value="">全部场景</option></select>
+<select id="kind" aria-label="结果"><option value="wrong">全部错误</option><option value="all">全部查询</option></select>
+<input type="number" aria-label="帧号" id="frame" placeholder="帧号"><button id="find">定位</button><button id="reset">重置</button></div>
+<div class="row"><div id="budgets">完整聚合配额　<button>20%</button> <button>50%</button> <button>80%</button></div>
+<div class="links"><span id="count"></span><button id="prev">← 上一帧</button><button id="next">下一帧 →</button></div></div>
+<p id="message" class="bad" role="status"></p>
+<div id="body"><section><div class="row"><h2 id="heading"></h2><strong id="result"></strong></div><div class="photos" id="images"></div><div id="note"></div></section>
+<div class="panels"><section><h2>门控如何决定</h2><div id="numbers"></div><p id="decision"></p><div class="hint" id="other"></div></section>
+<section><h2>七个特征对净收益的贡献</h2><div id="phi"></div><small id="base"></small></section></div></div>
+<footer class="hint">命中允许 ±2 帧。完整路径未被调用时，末列来自同帧全程 SALAD 对照。图片为原序列缩略图，可点击放大。结果和门槛来自 T4，归因使用缓存特征、训练均值参考点和全部 128 个特征子集。正贡献提高回退倾向。键盘左右键切换案例。</footer>
+<dialog id="zoom"><img alt="放大查看"></dialog></main>
+<script>
+const D=/*DATA*/;
+const $=id=>document.getElementById(id),C=D.cards,keys=Object.keys(C),fixed=x=>x.toFixed(3), names=['最大相似度','前两名分差','非邻帧分差','前十均值','前十标准差','前十熵','前十邻帧比例'];
+let current='NL2-350',b=50,list=[];
+$('example').add(new Option('精选案例 · 50% 配额',''));
+D.examples.forEach(k=>$('example').add(new Option(k+'  '+C[k].title,k)));
+for(let e of ['NL1','NL2','GP1','GP2','GP3'])$('scene').add(new Option(e,e));
+for(let k in D.names)$('kind').add(new Option(D.names[k],k));
+function render(){
+ $('message').textContent='';
+ let scene=$('scene').value,kind=$('kind').value;
+ list=keys.filter(k=>{let c=C[k],r=c.routes[b];return (!scene||scene==c.e)&&(kind=='all'||(kind=='wrong'?r.err>2:r.tag==kind))});
+ if(!list.includes(current))current=list[0];
+ let index=list.indexOf(current);
+ $('body').hidden=!list.length;$('count').textContent=(index+1)+' / '+list.length;
+ $('prev').disabled=index<=0;$('next').disabled=index>=list.length-1;
+ $('example').value=D.examples.includes(current)&&b==50?current:'';
+ document.querySelectorAll('#budgets button').forEach(btn=>btn.classList.toggle('on',parseInt(btn.textContent)==b));
+ if(!list.length){$('message').textContent='当前筛选下没有记录，请更换场景或结果类型。';return}
+ let c=C[current],r=c.routes[b];
+ $('heading').textContent=c.e+'  ·  第 '+c.q+' 帧　'+D.names[r.tag];
+ $('result').className=r.err>2?'bad':'good';
+ $('result').textContent=(r.called?'已回退':'未回退')+'　最终偏差 '+r.err+' 帧　'+r.lat.toFixed(2)+' ms';
+ $('images').innerHTML=[[c.src,c.q,'查询'],[c.ref,c.q,'同号参考'],[c.ref,c.f,'全局检索'],[c.ref,c.s,r.called?'完整聚合':'完整聚合 · 对照']].map(([s,n,t],i)=>{
+ let hit=Math.abs(c.q-n)<=2;
+ return '<figure><figcaption><b>'+t+'　'+n+'</b>'+(i<2?s:'<span class="'+(hit?'good':'bad')+'">'+(hit?'命中':'未中')+'</span>')+'</figcaption><img alt="'+s+' '+n+'" src="data:image/jpeg;base64,'+D.images[s][n]+'"></figure>'}).join('');
+ $('images').querySelectorAll('img').forEach(im=>im.onclick=()=>{$('zoom').querySelector('img').src=im.src;$('zoom').showModal()});
+ $('note').textContent=(b==50&&c.note?c.note+'　':'')+'全局候选偏差 '+Math.abs(c.q-c.f)+' 帧，完整候选偏差 '+Math.abs(c.q-c.s)+' 帧。';
+ $('numbers').innerHTML=[['预计净收益',fixed(r.score)],['动态阈值',r.cut==null?'—':fixed(r.cut)],['剩余次数',r.quota]].map(([l,v])=>'<div><small>'+l+'</small><b>'+v+'</b></div>').join('');
+ $('decision').textContent=r.mode=='quantile'?'在线得分'+(r.called?'高于门槛，执行完整聚合。':'未超过门槛，直接使用全局候选。'):(r.called?'剩余帧数等于剩余配额，本帧强制回退。':'本序列配额已经耗尽。');
+ $('other').textContent='同一帧在其他配额下　'+[20,50,80].filter(x=>x!=b).map(x=>x+'% '+(c.routes[x].called?'回退':'直出')+' · 偏差 '+c.routes[x].err+' 帧').join('　/　');
+ let ok=c.ok&&Math.abs(c.cached-r.score)<=.005&&(r.cut==null||((c.cached>r.cut)==!!r.called));
+ const scale=Math.max(.001,...c.phi.map(Math.abs));
+ $('phi').innerHTML=ok?c.phi.map((x,i)=>'<div class="bar"><span>'+names[i]+'</span><div class="track"><i style="width:'+Math.abs(x)/scale*49+'%;margin-left:'+(50+Math.min(0,x)/scale*49)+'%;background:'+(x>=0?'#008371':'#c05421')+'"></i></div><b>'+(x>=0?'+':'')+fixed(x)+'</b></div>').join(''):'<p>缓存候选、分数或门控判定与在线记录存在偏差，已隐藏本帧归因。</p>';
+ $('base').textContent=ok?'参考分 '+fixed(c.base)+' + 各项贡献 = 重算分 '+fixed(c.cached)+'　·　按帧缩放'+(c.high?'　·　分差位于本场景前 10%':''):'仍以原始在线记录判定命中。';
+}
+function choose(k){current=k;$('kind').value='all';$('scene').value=C[k].e;$('frame').value='';render()}
+$('scene').onchange=$('kind').onchange=render;
+$('example').onchange=()=>{let k=$('example').value;if(k){b=50;choose(k)}};
+$('find').onclick=()=>{let k=$('scene').value+'-'+$('frame').value;if(C[k])choose(k);else $('message').textContent='请选择场景并输入有效帧号。NL 251–590，GP 0–199。'};
+$('reset').onclick=()=>{b=50;current='NL2-350';$('scene').value='';$('kind').value='wrong';$('frame').value='';render()};
+$('next').onclick=()=>{current=list[list.indexOf(current)+1];render()};
+$('prev').onclick=()=>{current=list[list.indexOf(current)-1];render()};
+document.querySelectorAll('#budgets button').forEach(btn=>btn.onclick=()=>{b=parseInt(btn.textContent);if(current&&$('kind').value!='all'&&!(C[current].routes[b].tag==$('kind').value||($('kind').value=='wrong'&&C[current].routes[b].err>2)))$('kind').value='all';render()});
+$('zoom').onclick=()=>$('zoom').close();
+document.onkeydown=ev=>{if(['INPUT','SELECT'].includes(ev.target.tagName)||$('zoom').open)return;if(ev.key=='ArrowRight')$('next').click();if(ev.key=='ArrowLeft')$('prev').click()};
+render()
+</script></html>

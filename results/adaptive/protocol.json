@@ -1,0 +1,158 @@
+{
+  "archive_md5": {
+    "Nordland": "3127c5965bd4d1f3a1ef8ee49285fbb9",
+    "Gardens Point": "1284fe9747dd5cb3e6c3358b37ae361f"
+  },
+  "matching_tolerance_frames": 2,
+  "reference_scope": "All gallery frames in the same split and reference sequence as the query.",
+  "routing_rule": "Run ResNet18 first; use SALAD's standalone Top-1 only if routed.",
+  "threshold_rule": "Closest reachable target on pooled NL1/NL2 validation; route when score < threshold; ties in reachable counts favor fewer calls.",
+  "validation_target_salad_call_rate": 0.5,
+  "thresholds": {
+    "max_similarity": 0.8425780534744263,
+    "top1_top2_margin": 0.004931330680847168,
+    "logistic_regression": 0.051575981124595334
+  },
+  "logistic_regression": {
+    "encoder": "ResNet18",
+    "fit_split": "Nordland train",
+    "C_selected_on": "Nordland validation",
+    "C": 0.01,
+    "features": [
+      "max_similarity",
+      "top1_top2_margin",
+      "nonneighbor_margin",
+      "top10_similarity_mean",
+      "top10_similarity_std",
+      "top10_entropy",
+      "top10_neighbor_fraction"
+    ],
+    "model_sha256": "4a789a8e8e7ea2f526056c0249d1209a325aafe1d28a3de4482cad31dc97e919"
+  },
+  "random_control": {
+    "seed": 42,
+    "sampling": "Uniform without replacement within experiment; exactly matched call count."
+  },
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "torch_cpu_threads": 2,
+  "inference_dtype": {
+    "resnet18": "float32",
+    "salad": "float16 autocast",
+    "cosine": "float32"
+  },
+  "models": {
+    "resnet18": {
+      "checkpoint_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+      "weights_url": "https://download.pytorch.org/models/resnet18-f37072fd.pth",
+      "device": "cuda",
+      "batch_size": 16,
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "pillow": "13.0.0"
+    },
+    "salad": {
+      "checkpoint_sha256": "6b3f1720954293e83da6966c5cfcfc6713200d7fefadcca76fc51aeb80b3cada",
+      "backbone_source_sha256": "04276715cddb29d45d05bff3a6fc132224dc27749b279ac98ad2ce4620e20d48",
+      "aggregation_source_sha256": "9bc30cdaff9b0670d263b250d2549b56d24d23b52a16521786e14de58379f76c",
+      "weights_url": "https://github.com/serizba/salad/releases/download/v1.0.0/dino_salad.ckpt",
+      "device": "cuda",
+      "gpu": "Tesla T4",
+      "batch_size": 16,
+      "precision": "float16 autocast",
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "pillow": "13.0.0"
+    }
+  },
+  "query_batch_size": 1,
+  "warmup_requests_per_policy_and_case": 8,
+  "reference_batch_size": 16,
+  "reference_builds": [
+    {
+      "split": "nordland_validation",
+      "reference_sequence": "Summer",
+      "model": "resnet18",
+      "frames": 340,
+      "elapsed_ms": 6015.424497
+    },
+    {
+      "split": "nordland_validation",
+      "reference_sequence": "Winter",
+      "model": "resnet18",
+      "frames": 340,
+      "elapsed_ms": 5445.866799
+    },
+    {
+      "split": "nordland_test",
+      "reference_sequence": "Summer",
+      "model": "resnet18",
+      "frames": 340,
+      "elapsed_ms": 5792.239526
+    },
+    {
+      "split": "nordland_test",
+      "reference_sequence": "Summer",
+      "model": "salad",
+      "frames": 340,
+      "elapsed_ms": 6904.154654
+    },
+    {
+      "split": "nordland_test",
+      "reference_sequence": "Winter",
+      "model": "resnet18",
+      "frames": 340,
+      "elapsed_ms": 3675.454783
+    },
+    {
+      "split": "nordland_test",
+      "reference_sequence": "Winter",
+      "model": "salad",
+      "frames": 340,
+      "elapsed_ms": 7437.654766
+    },
+    {
+      "split": "gardens_point_external",
+      "reference_sequence": "Day Right",
+      "model": "resnet18",
+      "frames": 200,
+      "elapsed_ms": 2429.003892
+    },
+    {
+      "split": "gardens_point_external",
+      "reference_sequence": "Day Right",
+      "model": "salad",
+      "frames": 200,
+      "elapsed_ms": 3482.830915
+    },
+    {
+      "split": "gardens_point_external",
+      "reference_sequence": "Day Left",
+      "model": "resnet18",
+      "frames": 200,
+      "elapsed_ms": 3732.508798
+    },
+    {
+      "split": "gardens_point_external",
+      "reference_sequence": "Day Left",
+      "model": "salad",
+      "frames": 200,
+      "elapsed_ms": 3464.277077
+    }
+  ],
+  "latency_includes": "Decode in-memory compressed image, preprocess, device transfer, forward pass, cosine retrieval, routing and conditional second-stage execution, with CUDA synchronization.",
+  "latency_excludes": "ZIP reads, model load, reference gallery construction, warmup, metrics and CSV writing.",
+  "inference_order": [
+    "always_resnet18",
+    "always_salad",
+    "max_similarity",
+    "top1_top2_margin",
+    "logistic_regression",
+    "random_max_similarity",
+    "random_top1_top2_margin",
+    "random_logistic_regression"
+  ]
+}

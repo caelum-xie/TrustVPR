@@ -1,0 +1,8 @@
+split,queries,corrected,unchanged,regressed
+train,2040,543,1483,14
+validation,680,424,256,0
+NL1,340,198,142,0
+NL2,340,216,124,0
+GP1,200,37,157,6
+GP2,200,51,146,3
+GP3,200,65,123,12

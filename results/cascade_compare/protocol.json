@@ -1,0 +1,294 @@
+{
+  "archive_md5": {
+    "Nordland": "3127c5965bd4d1f3a1ef8ee49285fbb9",
+    "Gardens Point": "1284fe9747dd5cb3e6c3358b37ae361f"
+  },
+  "matching_tolerance_frames": 2,
+  "target_rates": [
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9
+  ],
+  "thresholds": {
+    "resnet18": {
+      "0.1": {
+        "max_similarity": 0.7968834638595581,
+        "top1_top2_margin": 0.0006924271583557129,
+        "logistic_regression": 0.04167558056511505
+      },
+      "0.2": {
+        "max_similarity": 0.8193413615226746,
+        "top1_top2_margin": 0.0016063451766967773,
+        "logistic_regression": 0.045578391096187
+      },
+      "0.3": {
+        "max_similarity": 0.830228865146637,
+        "top1_top2_margin": 0.002685725688934326,
+        "logistic_regression": 0.048008880449350505
+      },
+      "0.4": {
+        "max_similarity": 0.837270975112915,
+        "top1_top2_margin": 0.003631770610809326,
+        "logistic_regression": 0.049618784721238776
+      },
+      "0.5": {
+        "max_similarity": 0.8425780534744263,
+        "top1_top2_margin": 0.004931330680847168,
+        "logistic_regression": 0.051575981124595334
+      },
+      "0.6": {
+        "max_similarity": 0.8497015237808228,
+        "top1_top2_margin": 0.006613731384277344,
+        "logistic_regression": 0.05339401970936938
+      },
+      "0.7": {
+        "max_similarity": 0.8569028377532959,
+        "top1_top2_margin": 0.008672237396240234,
+        "logistic_regression": 0.05543235550033475
+      },
+      "0.8": {
+        "max_similarity": 0.8651024103164673,
+        "top1_top2_margin": 0.011548042297363281,
+        "logistic_regression": 0.05803900908754164
+      },
+      "0.9": {
+        "max_similarity": 0.8750483393669128,
+        "top1_top2_margin": 0.016756951808929443,
+        "logistic_regression": 0.06281507348815567
+      }
+    },
+    "dinov2": {
+      "0.1": {
+        "max_similarity": 0.724323034286499,
+        "top1_top2_margin": 0.0008689761161804199,
+        "logistic_regression": 0.06818387024033082
+      },
+      "0.2": {
+        "max_similarity": 0.7450606822967529,
+        "top1_top2_margin": 0.0018219947814941406,
+        "logistic_regression": 0.0987834686805486
+      },
+      "0.3": {
+        "max_similarity": 0.7615129947662354,
+        "top1_top2_margin": 0.002949655055999756,
+        "logistic_regression": 0.11388066423166614
+      },
+      "0.4": {
+        "max_similarity": 0.7756296396255493,
+        "top1_top2_margin": 0.004297852516174316,
+        "logistic_regression": 0.13660734483112882
+      },
+      "0.5": {
+        "max_similarity": 0.7864115238189697,
+        "top1_top2_margin": 0.005984306335449219,
+        "logistic_regression": 0.1756911385477222
+      },
+      "0.6": {
+        "max_similarity": 0.7974039316177368,
+        "top1_top2_margin": 0.008189797401428223,
+        "logistic_regression": 0.19772462452798112
+      },
+      "0.7": {
+        "max_similarity": 0.8075551986694336,
+        "top1_top2_margin": 0.011128544807434082,
+        "logistic_regression": 0.22252495844712614
+      },
+      "0.8": {
+        "max_similarity": 0.8169360756874084,
+        "top1_top2_margin": 0.014758706092834473,
+        "logistic_regression": 0.2862101264954658
+      },
+      "0.9": {
+        "max_similarity": 0.8289824724197388,
+        "top1_top2_margin": 0.021513402462005615,
+        "logistic_regression": 0.3377412306046796
+      }
+    }
+  },
+  "threshold_rule": "Select each encoder and gate's threshold on pooled NL1/NL2 validation only. Use SALAD when score < threshold.",
+  "logistic_regressions": {
+    "resnet18": {
+      "model_sha256": "4a789a8e8e7ea2f526056c0249d1209a325aafe1d28a3de4482cad31dc97e919",
+      "C": 0.01
+    },
+    "dinov2": {
+      "model_sha256": "c32f41693417107ddfbbb7adf77a84cccd1c729a841d0105945f6612404dae3e",
+      "C": 0.01
+    }
+  },
+  "gate_fit_split": "Nordland train with C selected on Nordland validation",
+  "reference_scope": "Designated reference sequence within each independent split.",
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "numpy": "2.4.6",
+  "models": {
+    "resnet18": {
+      "checkpoint_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+      "weights_url": "https://download.pytorch.org/models/resnet18-f37072fd.pth",
+      "device": "cuda",
+      "batch_size": 16,
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "pillow": "13.0.0"
+    },
+    "dinov2": {
+      "checkpoint_sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1",
+      "config_sha256": "1809f83e3bdb1609a501a610ad4a742f4fd8ae44d72ca4aa0df52d1f2ac8628d",
+      "weights_url": "https://huggingface.co/facebook/dinov2-small/resolve/150c8e7bb7cef2d30ec31b13a517af14840ee3f7/model.safetensors",
+      "device": "cuda",
+      "batch_size": 16,
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "transformers": "5.27.0",
+      "pillow": "13.0.0"
+    },
+    "salad": {
+      "checkpoint_sha256": "6b3f1720954293e83da6966c5cfcfc6713200d7fefadcca76fc51aeb80b3cada",
+      "backbone_source_sha256": "04276715cddb29d45d05bff3a6fc132224dc27749b279ac98ad2ce4620e20d48",
+      "aggregation_source_sha256": "9bc30cdaff9b0670d263b250d2549b56d24d23b52a16521786e14de58379f76c",
+      "weights_url": "https://github.com/serizba/salad/releases/download/v1.0.0/dino_salad.ckpt",
+      "device": "cuda",
+      "gpu": "Tesla T4",
+      "batch_size": 16,
+      "precision": "float16 autocast",
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "pillow": "13.0.0"
+    }
+  },
+  "inference_dtype": {
+    "resnet18": "float32",
+    "dinov2": "float32",
+    "cosine": "float32",
+    "salad": "float16 autocast"
+  },
+  "reference_builds": [
+    {
+      "split": "nordland_validation",
+      "reference_sequence": "Summer",
+      "model": "resnet18",
+      "frames": 340,
+      "elapsed_ms": 5175.718043
+    },
+    {
+      "split": "nordland_validation",
+      "reference_sequence": "Winter",
+      "model": "resnet18",
+      "frames": 340,
+      "elapsed_ms": 4994.220417
+    },
+    {
+      "split": "nordland_validation",
+      "reference_sequence": "Summer",
+      "model": "dinov2",
+      "frames": 340,
+      "elapsed_ms": 5703.11906
+    },
+    {
+      "split": "nordland_validation",
+      "reference_sequence": "Winter",
+      "model": "dinov2",
+      "frames": 340,
+      "elapsed_ms": 5565.377512
+    },
+    {
+      "split": "nordland_test",
+      "reference_sequence": "Summer",
+      "model": "resnet18",
+      "frames": 340,
+      "elapsed_ms": 5290.181648
+    },
+    {
+      "split": "nordland_test",
+      "reference_sequence": "Summer",
+      "model": "salad",
+      "frames": 340,
+      "elapsed_ms": 6360.474467
+    },
+    {
+      "split": "nordland_test",
+      "reference_sequence": "Summer",
+      "model": "dinov2",
+      "frames": 340,
+      "elapsed_ms": 5732.757575
+    },
+    {
+      "split": "nordland_test",
+      "reference_sequence": "Winter",
+      "model": "resnet18",
+      "frames": 340,
+      "elapsed_ms": 4714.855017
+    },
+    {
+      "split": "nordland_test",
+      "reference_sequence": "Winter",
+      "model": "salad",
+      "frames": 340,
+      "elapsed_ms": 6219.222437
+    },
+    {
+      "split": "nordland_test",
+      "reference_sequence": "Winter",
+      "model": "dinov2",
+      "frames": 340,
+      "elapsed_ms": 4170.376651
+    },
+    {
+      "split": "gardens_point_external",
+      "reference_sequence": "Day Right",
+      "model": "resnet18",
+      "frames": 200,
+      "elapsed_ms": 1846.618276
+    },
+    {
+      "split": "gardens_point_external",
+      "reference_sequence": "Day Right",
+      "model": "salad",
+      "frames": 200,
+      "elapsed_ms": 4359.784323
+    },
+    {
+      "split": "gardens_point_external",
+      "reference_sequence": "Day Right",
+      "model": "dinov2",
+      "frames": 200,
+      "elapsed_ms": 2513.668957
+    },
+    {
+      "split": "gardens_point_external",
+      "reference_sequence": "Day Left",
+      "model": "resnet18",
+      "frames": 200,
+      "elapsed_ms": 1834.996398
+    },
+    {
+      "split": "gardens_point_external",
+      "reference_sequence": "Day Left",
+      "model": "salad",
+      "frames": 200,
+      "elapsed_ms": 4215.923038
+    },
+    {
+      "split": "gardens_point_external",
+      "reference_sequence": "Day Left",
+      "model": "dinov2",
+      "frames": 200,
+      "elapsed_ms": 2720.463985
+    }
+  ],
+  "query_batch_size": 1,
+  "cpu_threads": 2,
+  "seed": 42,
+  "warmup_queries_per_case": 8,
+  "measurement": "Randomize query order within each case and run both cascades in interleaved, randomized order for each query. Measure a shared direct SALAD baseline once per query. Use a frozen representative threshold and reuse a measured route only for thresholds taking that same branch with the same encoder and confidence gate.",
+  "random_controls": "A single uniform permutation per case and gate is shared across encoders. Take its prefix of the exact call count for each encoder and target. Measure random route branches independently of the confidence gates.",
+  "latency": "Single real request including decode, preprocessing, device transfer, forward passes, cosine retrieval, routing and CUDA synchronization. Excludes offline gallery construction, model loading, ZIP reads, warmup, screening and aggregation."
+}

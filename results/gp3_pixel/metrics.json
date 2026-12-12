@@ -1,0 +1,36 @@
+{
+  "experiment": "GP3",
+  "reference_sequence": "Day Left",
+  "query_sequence": "Night Right",
+  "dataset_doi": "10.5281/zenodo.4590133",
+  "archive_md5": "1284fe9747dd5cb3e6c3358b37ae361f",
+  "reference_count": 200,
+  "query_count": 200,
+  "frame_number_range": [
+    0,
+    199
+  ],
+  "matching_tolerance_frames": 2,
+  "method": "Grayscale Pixel + exact cosine nearest neighbor",
+  "resize_width_height": [
+    64,
+    48
+  ],
+  "resize_interpolation": "bilinear",
+  "descriptor_dimension": 3072,
+  "recall": {
+    "Recall@1": 0.035,
+    "Recall@5": 0.095,
+    "Recall@10": 0.17
+  },
+  "hit_counts": {
+    "Recall@1": 7,
+    "Recall@5": 19,
+    "Recall@10": 34
+  },
+  "environment": {
+    "python": "3.14.3",
+    "numpy": "2.4.3",
+    "pillow": "12.1.1"
+  }
+}

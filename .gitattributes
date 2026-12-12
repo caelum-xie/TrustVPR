@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.png binary
+*.pdf binary
+# Provenance checks hash original experiment bytes, including line endings.
+results/**/*.json -text
+results/**/*.csv -text

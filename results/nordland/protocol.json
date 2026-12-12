@@ -1,0 +1,83 @@
+{
+  "dataset_doi": "10.5281/zenodo.4016653",
+  "archive_md5": "3127c5965bd4d1f3a1ef8ee49285fbb9",
+  "frame_count_per_season": 1750,
+  "matching_rule": "Same filename frame ID; candidates within the tolerance count as hits.",
+  "matching_tolerance_frames": 2,
+  "alignment_sample_frame_ids": [
+    251,
+    451,
+    590,
+    616,
+    801,
+    955,
+    981,
+    1251,
+    1296,
+    1751,
+    1901,
+    2000
+  ],
+  "split_ratios_excluding_buffers": {
+    "train": 0.6,
+    "validation": 0.2,
+    "test": 0.2
+  },
+  "splits": {
+    "test": {
+      "route_index_range_inclusive": [
+        0,
+        339
+      ],
+      "frame_id_range_inclusive": [
+        251,
+        590
+      ],
+      "frame_pairs": 340
+    },
+    "buffer_test_validation": {
+      "route_index_range_inclusive": [
+        340,
+        364
+      ],
+      "frame_id_range_inclusive": [
+        591,
+        615
+      ],
+      "frame_pairs": 25
+    },
+    "validation": {
+      "route_index_range_inclusive": [
+        365,
+        704
+      ],
+      "frame_id_range_inclusive": [
+        616,
+        955
+      ],
+      "frame_pairs": 340
+    },
+    "buffer_validation_train": {
+      "route_index_range_inclusive": [
+        705,
+        729
+      ],
+      "frame_id_range_inclusive": [
+        956,
+        980
+      ],
+      "frame_pairs": 25
+    },
+    "train": {
+      "route_index_range_inclusive": [
+        730,
+        1749
+      ],
+      "frame_id_range_inclusive": [
+        981,
+        2000
+      ],
+      "frame_pairs": 1020
+    }
+  }
+}

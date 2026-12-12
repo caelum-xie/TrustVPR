@@ -1,0 +1,105 @@
+{
+  "experiment": "GP3",
+  "archive_md5": "1284fe9747dd5cb3e6c3358b37ae361f",
+  "matching_tolerance_frames": 2,
+  "reference_sequence": "Day Left",
+  "query_sequence": "Night Right",
+  "reference_frames": 200,
+  "unique_queries": 200,
+  "rounds": 12,
+  "validation_targets": {
+    "dinov2": 0.2,
+    "resnet18": 0.5
+  },
+  "frozen_thresholds": {
+    "dinov2": 0.0018219947814941406,
+    "resnet18": 0.004931330680847168
+  },
+  "threshold_gate": "top1_top2_margin",
+  "threshold_source": "results/cascade_compare/thresholds.csv",
+  "threshold_source_sha256": "a34d4697ef466f61742995537efee918b59e62ad24aabb74ab8b0b003317d344",
+  "fallback_rule": "Use the SALAD Top-1 when the first-stage margin is strictly below the frozen threshold.",
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "numpy": "2.4.6",
+  "models": {
+    "resnet18": {
+      "checkpoint_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+      "weights_url": "https://download.pytorch.org/models/resnet18-f37072fd.pth",
+      "device": "cuda",
+      "batch_size": 16,
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "pillow": "13.0.0"
+    },
+    "dinov2": {
+      "checkpoint_sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1",
+      "config_sha256": "1809f83e3bdb1609a501a610ad4a742f4fd8ae44d72ca4aa0df52d1f2ac8628d",
+      "weights_url": "https://huggingface.co/facebook/dinov2-small/resolve/150c8e7bb7cef2d30ec31b13a517af14840ee3f7/model.safetensors",
+      "device": "cuda",
+      "batch_size": 16,
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "transformers": "5.27.0",
+      "pillow": "13.0.0"
+    },
+    "salad": {
+      "checkpoint_sha256": "6b3f1720954293e83da6966c5cfcfc6713200d7fefadcca76fc51aeb80b3cada",
+      "backbone_source_sha256": "04276715cddb29d45d05bff3a6fc132224dc27749b279ac98ad2ce4620e20d48",
+      "aggregation_source_sha256": "9bc30cdaff9b0670d263b250d2549b56d24d23b52a16521786e14de58379f76c",
+      "weights_url": "https://github.com/serizba/salad/releases/download/v1.0.0/dino_salad.ckpt",
+      "device": "cuda",
+      "gpu": "Tesla T4",
+      "batch_size": 16,
+      "precision": "float16 autocast",
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "pillow": "13.0.0"
+    }
+  },
+  "reference_builds": [
+    {
+      "split": "gardens_point_external",
+      "reference_sequence": "Day Left",
+      "model": "resnet18",
+      "frames": 200,
+      "elapsed_ms": 3669.199831
+    },
+    {
+      "split": "gardens_point_external",
+      "reference_sequence": "Day Left",
+      "model": "salad",
+      "frames": 200,
+      "elapsed_ms": 5037.477977
+    },
+    {
+      "split": "gardens_point_external",
+      "reference_sequence": "Day Left",
+      "model": "dinov2",
+      "frames": 200,
+      "elapsed_ms": 2638.114373
+    }
+  ],
+  "seed": 42,
+  "query_batch_size": 1,
+  "inference_dtype": {
+    "resnet18": "float32",
+    "dinov2": "float32",
+    "cosine": "float32",
+    "salad": "float16 autocast"
+  },
+  "measurement_order": "Shuffle the queries each round; assign the six policy permutations evenly, rotating the remainder across rounds. Run all three policies for each query.",
+  "warmup_queries_per_round": 8,
+  "latency": "Single synchronized online request, including decode, preprocess, forward, retrieval and routing; excludes ZIP reads, gallery construction, model load and warmup. No query latencies are reused.",
+  "paired_interval": "Single-session 95% Student t interval over the differences in paired round means.",
+  "profiling": {
+    "decode_ms": "PIL decode from an in-memory compressed payload, EXIF transpose and RGB conversion.",
+    "first_stage_ms": "Preprocess, device transfer, descriptor forward, exact cosine retrieval, Top-1 and margin.",
+    "salad_ms": "SALAD preprocess, device transfer, descriptor forward, exact cosine retrieval and Top-1. Includes direct SALAD when that is the complete retrieval policy.",
+    "routing_and_sync_ms": "Remaining request time, including threshold decision, final synchronization and timer overhead.",
+    "synchronization": "No extra CUDA synchronization between phases. Returning GPU scalar results already waits for retrieval. Full request synchronization preserves the unprofiled timing protocol."
+  },
+  "tail": "Sort each policy's requests by observed total latency and take the slowest 5%. Match direct SALAD by round and query ID for each tail row. Phase means add up to total means; phase quantiles describe separate distributions."
+}

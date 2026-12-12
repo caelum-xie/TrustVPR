@@ -1,0 +1,101 @@
+{
+  "gpu": "Tesla T4",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "seed": 42,
+  "models": {
+    "dinov2": {
+      "checkpoint_sha256": "ae1e99fcefd534ed978cdeb8326f08030c96e28b7a81ffcbc98a857c84d14be1",
+      "config_sha256": "1809f83e3bdb1609a501a610ad4a742f4fd8ae44d72ca4aa0df52d1f2ac8628d",
+      "weights_url": "https://huggingface.co/facebook/dinov2-small/resolve/150c8e7bb7cef2d30ec31b13a517af14840ee3f7/model.safetensors",
+      "device": "cuda",
+      "batch_size": 16,
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "transformers": "5.27.0",
+      "pillow": "13.0.0"
+    },
+    "salad": {
+      "checkpoint_sha256": "6b3f1720954293e83da6966c5cfcfc6713200d7fefadcca76fc51aeb80b3cada",
+      "backbone_source_sha256": "04276715cddb29d45d05bff3a6fc132224dc27749b279ac98ad2ce4620e20d48",
+      "aggregation_source_sha256": "9bc30cdaff9b0670d263b250d2549b56d24d23b52a16521786e14de58379f76c",
+      "weights_url": "https://github.com/serizba/salad/releases/download/v1.0.0/dino_salad.ckpt",
+      "device": "cuda",
+      "gpu": "Tesla T4",
+      "batch_size": 16,
+      "precision": "float16 autocast",
+      "torch": "2.14.1+cu130",
+      "torchvision": "0.29.1+cu130",
+      "pillow": "13.0.0"
+    }
+  },
+  "reference_builds": [
+    {
+      "split": "nordland_test",
+      "reference_sequence": "Summer",
+      "model": "dinov2",
+      "frames": 340,
+      "elapsed_ms": 5905.658311
+    },
+    {
+      "split": "nordland_test",
+      "reference_sequence": "Summer",
+      "model": "salad",
+      "frames": 340,
+      "elapsed_ms": 7866.258012
+    },
+    {
+      "split": "nordland_test",
+      "reference_sequence": "Winter",
+      "model": "dinov2",
+      "frames": 340,
+      "elapsed_ms": 5553.700498
+    },
+    {
+      "split": "nordland_test",
+      "reference_sequence": "Winter",
+      "model": "salad",
+      "frames": 340,
+      "elapsed_ms": 6276.455207
+    },
+    {
+      "split": "gardens_point_external",
+      "reference_sequence": "Day Right",
+      "model": "dinov2",
+      "frames": 200,
+      "elapsed_ms": 3712.617345
+    },
+    {
+      "split": "gardens_point_external",
+      "reference_sequence": "Day Right",
+      "model": "salad",
+      "frames": 200,
+      "elapsed_ms": 3500.499937
+    },
+    {
+      "split": "gardens_point_external",
+      "reference_sequence": "Day Left",
+      "model": "dinov2",
+      "frames": 200,
+      "elapsed_ms": 2433.770529
+    },
+    {
+      "split": "gardens_point_external",
+      "reference_sequence": "Day Left",
+      "model": "salad",
+      "frames": 200,
+      "elapsed_ms": 3449.614837
+    }
+  ],
+  "tolerance": 2,
+  "global_dim": 256,
+  "model_sha256": {
+    "shared": "81b1405406a128aca0ed54503ffc6407b55fe38699d19f61bc8e80d2cdb1295b",
+    "separate": "a942576fab111261d7940a224d6d024e44bd0fae677f0a09a1ae05aa955f1915"
+  },
+  "checked_frames": 40,
+  "max_full_descriptor_error": 0.0,
+  "order": "Chronological, shuffle 20 policies per query, independent quotas reset per sequence.",
+  "timing": "Decode to synchronized retrieval incl. shared or separate fallback. No queue, ZIP read, gallery build, weight loading or warmup. Batch one, 8 warmups per policy family.",
+  "budget": "Rate of full SALAD descriptors. Shared and token always use ViT-B. Shared reuses the patches and projected token. Separate starts with ViT-S."
+}

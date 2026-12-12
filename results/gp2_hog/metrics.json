@@ -1,0 +1,50 @@
+{
+  "experiment": "GP2",
+  "reference_sequence": "Day Right",
+  "query_sequence": "Night Right",
+  "dataset_doi": "10.5281/zenodo.4590133",
+  "archive_md5": "1284fe9747dd5cb3e6c3358b37ae361f",
+  "reference_count": 200,
+  "query_count": 200,
+  "frame_number_range": [
+    0,
+    199
+  ],
+  "matching_tolerance_frames": 2,
+  "method": "HOG + exact cosine nearest neighbor",
+  "resize_width_height": [
+    64,
+    48
+  ],
+  "resize_interpolation": "bilinear",
+  "descriptor_dimension": 1260,
+  "recall": {
+    "Recall@1": 0.52,
+    "Recall@5": 0.75,
+    "Recall@10": 0.845
+  },
+  "hit_counts": {
+    "Recall@1": 104,
+    "Recall@5": 150,
+    "Recall@10": 169
+  },
+  "hog_parameters": {
+    "orientations": 9,
+    "pixels_per_cell": [
+      8,
+      8
+    ],
+    "cells_per_block": [
+      2,
+      2
+    ],
+    "block_norm": "L2-Hys",
+    "transform_sqrt": false
+  },
+  "environment": {
+    "python": "3.14.3",
+    "numpy": "2.4.3",
+    "pillow": "12.1.1",
+    "scikit-image": "0.26.0"
+  }
+}
