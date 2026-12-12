@@ -40,7 +40,7 @@ The quota applies to the entire sequence. Calls can cluster in a difficult stret
 | ViT-B/14 recomputed, gain gate | 50% | 94.26% | 28.42 ms | 84.67% | 24.94 ms |
 | Shared ViT-B/14, margin gate | 50% | 94.41% | 23.29 ms | 82.33% | 19.82 ms |
 | **Shared ViT-B/14, gain gate** | **50%** | **94.26%** | **23.41 ms** | **84.67%** | **19.93 ms** |
-| Always run SALAD | 100% | 99.26% | 23.77 ms | 92.83% | 21.08 ms |
+| Always run SALAD | 100% | 99.26% | 23.77 ms | 92.83% | 21.09 ms |
 
 The gain gate recovered 14 more matches than the shared margin gate on Gardens Point and lost one on Nordland. If accuracy is the priority and calls are unrestricted, full SALAD is the better choice here. Halving the number of aggregations still leaves the backbone cost on every query.
 
