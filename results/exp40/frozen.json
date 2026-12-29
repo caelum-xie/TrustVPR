@@ -1,0 +1,53 @@
+{
+  "dev": [
+    "Tokyo",
+    "KITTI",
+    "GP3"
+  ],
+  "held_out": [
+    "NL1",
+    "NL2",
+    "GP1",
+    "GP2",
+    "Corridor",
+    "Oxford_Night",
+    "Oxford_Day"
+  ],
+  "policies": [
+    "stop5",
+    "stop3",
+    "balanced5",
+    "K10"
+  ],
+  "budgets": [
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90
+  ],
+  "margin_prior": "pooled development only for new scenes",
+  "size": 640,
+  "cap": 512,
+  "threads": 4,
+  "torch": "2.15.0+cpu",
+  "opencv": "5.1.0",
+  "code": {
+    "trustvpr/exp39.py": "dd256b1c7d4043dcc48d39b52447af4f1810bc2abc408fb2d19909ab19d6fdfa",
+    "trustvpr/exp38.py": "ec6038e16e1fb497e96d02a27cd46a9f8bb489f3d5305d4f720d5850b63ef912",
+    "trustvpr/exp37_report.py": "ad35d58d4392f4d36e02ff6ef8fabec877baf1dab9fe4f67ad8e668f0d9e72e3",
+    "trustvpr/exp37_local.py": "d7551e666b98463ff7a4ae10d94ccb283c932312a8d6313dbab39f4e7b27f953",
+    "trustvpr/spatial_gain.py": "f58f362426322e3ad2baf7d09fd1110524c629dbcf877b447da7e953a64e5f73",
+    "trustvpr/spatial.py": "680ec92c441d5f15e90ed580e024b87fec1c573d3f2c984695e0ae78487a082b",
+    "trustvpr/distill.py": "37f1d9d4a6f9ed817532646437b21031e0d5cdc6d1c817ea1c6129feb39d4d6d"
+  },
+  "source": "2e06df4826fe700070ae9ddc3c10d318763d4636d1f467add3af5610e92d8ae1",
+  "weights": {
+    "superpoint_lightglue_v0-1_arxiv.pth": "6ff7040d0a497fc6639337946d7538dae07428c18f77a067a0b5a960e7cc551a",
+    "superpoint_v1.pth": "52b6708629640ca883673b5d5c097c4ddad37d8048b33f09c8ca0d69db12c40e"
+  }
+}

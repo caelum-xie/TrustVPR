@@ -1,0 +1,29 @@
+{
+  "long_edge": 384,
+  "max_points": 128,
+  "threads": 4,
+  "opencv": "5.1.0",
+  "torch": "2.15.0+cpu",
+  "width_confidence": -1,
+  "depth_confidence": 0.95,
+  "ratio": 0.75,
+  "threshold_px": 3,
+  "min_support": 8,
+  "margin": 3,
+  "weights": {
+    "superpoint_lightglue_v0-1_arxiv.pth": "6ff7040d0a497fc6639337946d7538dae07428c18f77a067a0b5a960e7cc551a",
+    "superpoint_v1.pth": "52b6708629640ca883673b5d5c097c4ddad37d8048b33f09c8ca0d69db12c40e"
+  },
+  "code": {
+    "aliked.py": "bf579653b2d1b5b4d0c88cefd87113b4ea8ce1ad094fa07e2db41c9bc47b178e",
+    "disk.py": "90940a3f8b22d9b63c48a559fb664b0e211f0f1d0d290e67e7b340096a9d0826",
+    "dog_hardnet.py": "912694f65277380b7ba9cc633af00a0a0114aa9dfb4a18b98dcbc0ebca4c4b7b",
+    "lightglue.py": "dcb75b9cad1985c5e7a537c512d4318d47fbcc99df75b39a513de60e027c039f",
+    "sift.py": "df01ab3252fa6296afaf6a773381f14951600c180ce2ef2c6318668515ce3c0b",
+    "superpoint.py": "9842cbe5db75c6398950723df410d0223448cecc0d56baa13cf4de327498f733",
+    "utils.py": "82c7336f56853e26bd0a7cf69e1706f32910d9ac53a059e19820e0a8a7ccaa8a",
+    "viz2d.py": "142195bd74971bbfb8de871e731d412b7a505c2a7389ca8f5d0f29af2a3701e7",
+    "__init__.py": "cf4322abb908f69282198931fb23c09a1ef1101b066d57842402e6436a92eaa3"
+  },
+  "source": "2e06df4826fe700070ae9ddc3c10d318763d4636d1f467add3af5610e92d8ae1"
+}

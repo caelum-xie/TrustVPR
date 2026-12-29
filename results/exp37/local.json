@@ -1,0 +1,29 @@
+{
+  "sizes": [
+    384,
+    640,
+    1024
+  ],
+  "caps": [
+    128,
+    512,
+    1024
+  ],
+  "scenes": [
+    "Tokyo",
+    "KITTI",
+    "GP3"
+  ],
+  "threads": 4,
+  "opencv": "5.1.0",
+  "torch": "2.15.0+cpu",
+  "minimum": 8,
+  "margin": 3,
+  "geometry": "H and F, RANSAC, 3px, 500, .99",
+  "source": "2e06df4826fe700070ae9ddc3c10d318763d4636d1f467add3af5610e92d8ae1",
+  "weights": {
+    "superpoint_lightglue_v0-1_arxiv.pth": "6ff7040d0a497fc6639337946d7538dae07428c18f77a067a0b5a960e7cc551a",
+    "superpoint_v1.pth": "52b6708629640ca883673b5d5c097c4ddad37d8048b33f09c8ca0d69db12c40e"
+  },
+  "joint": "log(1+support) + 10 * cosine"
+}

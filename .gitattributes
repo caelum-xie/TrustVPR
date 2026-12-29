@@ -4,3 +4,12 @@
 # Provenance checks hash original experiment bytes, including line endings.
 results/**/*.json -text
 results/**/*.csv -text
+
+# EXP-40 verifies the original byte hashes of these mixed-ending files.
+trustvpr/exp39.py -text
+trustvpr/exp38.py -text
+trustvpr/exp37_report.py -text
+trustvpr/exp37_local.py -text
+trustvpr/spatial_gain.py -text
+trustvpr/spatial.py -text
+trustvpr/distill.py -text
